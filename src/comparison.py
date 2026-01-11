@@ -9,7 +9,7 @@ rcParams['font.family'] = 'sans-serif'
 rcParams['font.sans-serif'] = ['Arial Unicode MS', 'DejaVu Sans', 'Arial']
 rcParams['axes.unicode_minus'] = False
 
-#path directory
+
 script_dir = os.path.dirname(os.path.abspath(__file__))
 project_root = os.path.dirname(script_dir)
 
@@ -27,7 +27,7 @@ def load_stats(file_path):
     stats = {}
     try:
         with open(file_path,'r',encoding='utf-8') as f:
-            lines = f.readlines()[2:]  # Skip header
+            lines = f.readlines()[2:] 
             for line in lines:
                 if ':' in line:
                     key, value = line.strip().split(': ')
@@ -54,7 +54,7 @@ for display_name, key in steps:
     tam_val = tamil_stats.get(key, 'N/A')
     print(f"{display_name:<35} {str(eng_val):<15} {str(tam_val):<15}")
 
-#load vocabulary
+
 print("\nSTEP 2: Frequency Distribution Analysis")
 
 
@@ -91,7 +91,7 @@ for i in range(10):
     tam_word, tam_freq = tam_top10[i] if i < len(tam_top10) else ('', '')
     print(f"{eng_word:<20} ({eng_freq:>4})     {tam_word:<20} ({tam_freq:>4})")
 
-#morphology effects analysis
+
 
 print("\nSTEP 3: Morphology Effects Analysis")
 
@@ -106,10 +106,6 @@ print(f"\nAverage Word Length:")
 print(f"  English: {eng_avg_len:.2f} characters")
 print(f"  Tamil: {tam_avg_len:.2f} characters")
 print(f"  Tamil words are {((tam_avg_len/eng_avg_len - 1)*100):.1f}% longer on average")
-
-
-
-#Lexical diversity
 
 print("\nSTEP 4: Lexical Diversity Analysis")
 
@@ -172,7 +168,7 @@ plt.savefig(comparison_graph, dpi=300, bbox_inches='tight')
 plt.close()
 print(f"Created: side_by_side_comparison.png")
 
-#2.Word counts at each step
+
 fig, ax = plt.subplots(figsize=(12, 6))
 
 steps_labels = ['Tokenization', 'Stopword\nRemoval', 'Lemmatization\n(English)', 'Vocabulary\nSize']
@@ -185,7 +181,7 @@ eng_values = [
 tam_values = [
     tamil_stats.get('after_tokenization', 0),
     tamil_stats.get('after_stopword_removal', 0),
-    tamil_stats.get('after_stopword_removal', 0),  # No lemmatization for Tamil
+    tamil_stats.get('after_stopword_removal', 0), 
     tamil_stats.get('vocabulary_size', 0)
 ]
 
@@ -209,7 +205,7 @@ plt.savefig(steps_graph, dpi=300, bbox_inches='tight')
 plt.close()
 print(f"Created: preprocessing_steps_comparison.png")
 
-#3.Lexical diversity
+
 fig, ax = plt.subplots(figsize=(10, 6))
 
 metrics = ['Type-Token\nRatio', 'Hapax\nRatio', 'Avg Word\nLength']

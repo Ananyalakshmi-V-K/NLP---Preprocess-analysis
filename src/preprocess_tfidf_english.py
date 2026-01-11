@@ -22,31 +22,25 @@ def preprocess_for_tfidf(text):
     
     stats = {}
     
-    # Lowercase
     text = text.lower()
     print("Converted to lowercase")
     
-    # Remove punctuation and numbers
     text = re.sub(r'[^a-z\s.]', '', text)
     print("Removed punctuation and numbers")
     
-    # Split into sentences
     sentences = sent_tokenize(text)
     stats['num_sentences'] = len(sentences)
     print(f"Split into {len(sentences)} sentences")
     
-    # Preprocess each sentence
     lemmatizer = WordNetLemmatizer()
     stop_words = set(stopwords.words('english'))
     
     processed_sentences = []
     for sent in sentences:
         tokens = word_tokenize(sent)
-        # Remove stopwords
         tokens = [w for w in tokens if w not in stop_words and len(w) > 2]
-        # Lemmatize
         tokens = [lemmatizer.lemmatize(w) for w in tokens]
-        if tokens:  # Only add non-empty sentences
+        if tokens:  
             processed_sentences.append(' '.join(tokens))
     
     stats['processed_sentences'] = len(processed_sentences)
@@ -67,7 +61,6 @@ def compute_tfidf(sentences):
     
     word_scores = dict(zip(feature_names, avg_tfidf_scores))
     
-    # Sort
     sorted_words = sorted(word_scores.items(), key=lambda x: x[1], reverse=True)
     
     print(f"Computed TF-IDF for {len(sorted_words)} unique words")
@@ -116,7 +109,6 @@ if __name__ == "__main__":
     
     sentences, stats = preprocess_for_tfidf(text)
     
-    # Compute TF-IDF
     top_words, word_scores = compute_tfidf(sentences)
     
     # Display
