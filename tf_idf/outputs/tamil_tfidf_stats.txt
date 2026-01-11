@@ -1,0 +1,4 @@
+Tamil TF-IDF Statistics
+Number of sentences: 3585
+Processed sentences: 3583
+Vocabulary size: 908

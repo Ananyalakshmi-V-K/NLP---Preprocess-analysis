@@ -1,0 +1,5 @@
+English TF-IDF Statistics
+========================================
+Number of sentences: 2664
+Processed sentences: 2649
+Vocabulary size: 5000

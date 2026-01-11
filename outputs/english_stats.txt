@@ -1,0 +1,6 @@
+English Text Statistics
+----------------------------------------
+after_tokenization: 46289
+after_stopword_removal: 22571
+after_lemmatization: 22571
+vocabulary_size: 5496

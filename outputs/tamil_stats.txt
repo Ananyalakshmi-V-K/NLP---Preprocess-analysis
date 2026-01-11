@@ -1,0 +1,5 @@
+Tamil Text Statistics
+========================================
+after_tokenization: 35308
+after_stopword_removal: 26872
+vocabulary_size: 10160

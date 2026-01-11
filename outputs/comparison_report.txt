@@ -1,0 +1,26 @@
+COMPARATIVE ANALYSIS REPORT: ENGLISH vs TAMIL
+
+1. VOCABULARY SIZE COMPARISON
+----------------------------------------
+English: 5496 unique words
+Tamil: 10160 unique words
+Difference: 4664 words
+
+2. WORD COUNT AT EACH STEP
+----------------------------------------
+After Tokenization: English=46289, Tamil=35308
+After Stopword Removal: English=22571, Tamil=26872
+After Lemmatization (English only): English=22571, Tamil=N/A
+Vocabulary Size (Unique Words): English=5496, Tamil=10160
+
+3. MORPHOLOGY EFFECTS
+----------------------------------------
+Average Word Length: English=7.25, Tamil=9.83
+Tamil words are 35.6% longer
+Reason: Tamil is agglutinative (adds suffixes to roots)
+
+4. LEXICAL DIVERSITY
+----------------------------------------
+Type-Token Ratio: English=0.2435, Tamil=0.3781
+Hapax Legomena: English=2877 (52.3%), Tamil=6648 (65.4%)
+
